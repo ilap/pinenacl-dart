@@ -148,8 +148,26 @@ class TweetNaCl {
         j14 = k[28] | k[29] << 8 | k[30] << 16 | k[31] << 24,
         j15 = c[12] | c[13] << 8 | c[14] << 16 | c[15] << 24;
 
-    final x = Int32List.fromList(
-        [j0, j1, j2, j3, j4, j5, j6, j7, j8, j9, j10, j11, j12, j13, j14, j15]);
+    // Stored straight into the Int32List. A List<int> literal boxes words
+    // >= 2^30 on compressed-pointer builds (Android arm64), so whether it
+    // allocated would depend on key bits.
+    final x = Int32List(16)
+      ..[0] = j0
+      ..[1] = j1
+      ..[2] = j2
+      ..[3] = j3
+      ..[4] = j4
+      ..[5] = j5
+      ..[6] = j6
+      ..[7] = j7
+      ..[8] = j8
+      ..[9] = j9
+      ..[10] = j10
+      ..[11] = j11
+      ..[12] = j12
+      ..[13] = j13
+      ..[14] = j14
+      ..[15] = j15;
 
     int u;
 
@@ -344,8 +362,26 @@ class TweetNaCl {
         j14 = k[28] | k[29] << 8 | k[30] << 16 | k[31] << 24,
         j15 = c[12] | c[13] << 8 | c[14] << 16 | c[15] << 24;
 
-    final x = Int32List.fromList(
-        [j0, j1, j2, j3, j4, j5, j6, j7, j8, j9, j10, j11, j12, j13, j14, j15]);
+    // Stored straight into the Int32List. A List<int> literal boxes words
+    // >= 2^30 on compressed-pointer builds (Android arm64), so whether it
+    // allocated would depend on key bits.
+    final x = Int32List(16)
+      ..[0] = j0
+      ..[1] = j1
+      ..[2] = j2
+      ..[3] = j3
+      ..[4] = j4
+      ..[5] = j5
+      ..[6] = j6
+      ..[7] = j7
+      ..[8] = j8
+      ..[9] = j9
+      ..[10] = j10
+      ..[11] = j11
+      ..[12] = j12
+      ..[13] = j13
+      ..[14] = j14
+      ..[15] = j15;
 
     int u;
 
@@ -684,7 +720,7 @@ class TweetNaCl {
 
     for (i = 0; i < 16; i++) {
       v = o[i] + c + 0xffff;
-      c = v ~/ 0x10000;
+      c = _floor16(v);
       o[i] = v - c * 0x10000;
     }
 
@@ -1182,103 +1218,103 @@ class TweetNaCl {
 
     var c = 1;
     v = t0 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t0 = v - c * 0x10000;
     v = t1 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t1 = v - c * 0x10000;
     v = t2 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t2 = v - c * 0x10000;
     v = t3 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t3 = v - c * 0x10000;
     v = t4 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t4 = v - c * 0x10000;
     v = t5 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t5 = v - c * 0x10000;
     v = t6 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t6 = v - c * 0x10000;
     v = t7 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t7 = v - c * 0x10000;
     v = t8 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t8 = v - c * 0x10000;
     v = t9 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t9 = v - c * 0x10000;
     v = t10 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t10 = v - c * 0x10000;
     v = t11 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t11 = v - c * 0x10000;
     v = t12 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t12 = v - c * 0x10000;
     v = t13 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t13 = v - c * 0x10000;
     v = t14 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t14 = v - c * 0x10000;
     v = t15 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t15 = v - c * 0x10000;
     t0 += 38 * (c - 1);
 
     c = 1;
     v = t0 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t0 = v - c * 0x10000;
     v = t1 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t1 = v - c * 0x10000;
     v = t2 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t2 = v - c * 0x10000;
     v = t3 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t3 = v - c * 0x10000;
     v = t4 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t4 = v - c * 0x10000;
     v = t5 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t5 = v - c * 0x10000;
     v = t6 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t6 = v - c * 0x10000;
     v = t7 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t7 = v - c * 0x10000;
     v = t8 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t8 = v - c * 0x10000;
     v = t9 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t9 = v - c * 0x10000;
     v = t10 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t10 = v - c * 0x10000;
     v = t11 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t11 = v - c * 0x10000;
     v = t12 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t12 = v - c * 0x10000;
     v = t13 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t13 = v - c * 0x10000;
     v = t14 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t14 = v - c * 0x10000;
     v = t15 + c + 0xffff;
-    c = v ~/ 0x10000;
+    c = _floor16(v);
     t15 = v - c * 0x10000;
     t0 += 38 * (c - 1);
 
@@ -1886,6 +1922,23 @@ class TweetNaCl {
     0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0x10
   ];
+
+  /// True where ints are JavaScript numbers (dart2js). There `>>` works on
+  /// 32 bits, so [_floor8] and [_floor16] divide in floating point instead,
+  /// which is exact for |v| < 2^53. A constant: the compiler keeps one branch
+  /// only.
+  static const bool _intsAreJsNumbers = identical(0, 0.0);
+
+  /// floor(v / 2^8). Natively an arithmetic shift (`~/` by a constant
+  /// compiles to a division instruction, whose time can depend on the
+  /// secret operand); on the web a floating-point floor.
+  static int _floor8(int v) => _intsAreJsNumbers ? (v / 0x100).floor() : v >> 8;
+
+  /// floor(v / 2^16), the carry of a 16-bit limb (TweetNaCl: `>> 16` on
+  /// i64; TweetNaCl-js: Math.floor), as [_floor8].
+  static int _floor16(int v) =>
+      _intsAreJsNumbers ? (v / 0x10000).floor() : v >> 16;
+
   static void _modL(Uint8List r, final int roff, Int32List x) {
     int carry;
     int i, j;
@@ -1893,9 +1946,13 @@ class TweetNaCl {
     for (i = 63; i >= 32; --i) {
       carry = 0;
       for (j = i - 32; j < i - 12; ++j) {
-        x[j] += carry - 16 * x[i] * _L[j - (i - 32)];
-        carry = (x[j] + 128) >> 8;
-        x[j] -= carry << 8;
+        // x is an Int32List, but TweetNaCl's x is i64: 16 * x[i] * _L[..] can
+        // exceed 2^31 (rows 51-53 for large scalars), and storing it first
+        // would wrap it to 32 bits and give a wrong S. Compute in a local int
+        // and store only the normalised byte-sized remainder.
+        final v = x[j] + carry - 16 * x[i] * _L[j - (i - 32)];
+        carry = _floor8(v + 128);
+        x[j] = v - carry * 256;
       }
       x[j] += carry;
       x[i] = 0;
