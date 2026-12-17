@@ -1886,6 +1886,17 @@ class TweetNaCl {
     0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0x10
   ];
+
+  /// True where ints are JavaScript numbers (dart2js). There `>>` works on
+  /// 32 bits, so [_floor8] divides in floating point instead, which is exact
+  /// for |v| < 2^53. A constant: the compiler keeps one branch only.
+  static const bool _intsAreJsNumbers = identical(0, 0.0);
+
+  /// floor(v / 2^8). Natively an arithmetic shift (`~/` by a constant
+  /// compiles to a division instruction, whose time can depend on the
+  /// secret operand); on the web a floating-point floor.
+  static int _floor8(int v) => _intsAreJsNumbers ? (v / 0x100).floor() : v >> 8;
+
   static void _modL(Uint8List r, final int roff, Int32List x) {
     int carry;
     int i, j;
@@ -1893,9 +1904,13 @@ class TweetNaCl {
     for (i = 63; i >= 32; --i) {
       carry = 0;
       for (j = i - 32; j < i - 12; ++j) {
-        x[j] += carry - 16 * x[i] * _L[j - (i - 32)];
-        carry = (x[j] + 128) >> 8;
-        x[j] -= carry << 8;
+        // x is an Int32List, but TweetNaCl's x is i64: 16 * x[i] * _L[..] can
+        // exceed 2^31 (rows 51-53 for large scalars), and storing it first
+        // would wrap it to 32 bits and give a wrong S. Compute in a local int
+        // and store only the normalised byte-sized remainder.
+        final v = x[j] + carry - 16 * x[i] * _L[j - (i - 32)];
+        carry = _floor8(v + 128);
+        x[j] = v - carry * 256;
       }
       x[j] += carry;
       x[i] = 0;
