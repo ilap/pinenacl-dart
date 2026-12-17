@@ -38,7 +38,7 @@ extension TweetNaClExt on TweetNaCl {
 
   static int _crypto_verify_64(
       Uint8List x, final int xoff, Uint8List y, final int yoff) {
-    return TweetNaCl._vn(x, xoff, y, yoff, 32);
+    return TweetNaCl._vn(x, xoff, y, yoff, 64);
   }
 
   static int crypto_verify_64(Uint8List x, Uint8List y) {
