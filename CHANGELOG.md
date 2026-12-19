@@ -1,4 +1,8 @@
 # Changelog
+## 0.7.0
+- Applied PR #25 and #26.
+- Update `lints` to ^6.1.0 and silence `unnecessary_library_name` and `unintended_html_in_doc_comment` analyzer infos.
+
 ## v0.6.0
 - Updated for the 3.x SDK version.
 - Updated CI

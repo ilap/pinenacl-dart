@@ -19,6 +19,11 @@ linter:
     - sort_constructors_first
     - unnecessary_brace_in_string_interps
 
+analyzer:
+  errors:
+    unnecessary_library_name: ignore
+    unintended_html_in_doc_comment: ignore
+
 # analyzer:
 #   exclude:
 #     - path/to/excluded/files/**

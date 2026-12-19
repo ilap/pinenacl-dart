@@ -1,6 +1,6 @@
 name: pinenacl
 description: The Dart implementation of the PyNaCl APIs with the TweetNaCl cryptographic library
-version: 0.6.0
+version: 0.7.0
 homepage: https://github.com/ilap/pinenacl-dart
 
 environment:
@@ -9,4 +9,4 @@ environment:
 dev_dependencies:
   test: ^1.25.5
   benchmark_harness: ^2.2.0
-  lints: ^4.0.0
+  lints: ^6.1.0
