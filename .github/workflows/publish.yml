@@ -4,20 +4,41 @@ name: Publish to pub.dev
 on:
   push:
     tags:
-    - 'v[0-9]+.[0-9]+.[0-9]+*' # tag pattern on pub.dev: 'v{{version}'
+      - 'v[0-9]+.[0-9]+.[0-9]+*' # tag pattern on pub.dev: 'v{{version}}'
 
-# Publish using custom workflow
 jobs:
   publish:
     permissions:
       id-token: write # Required for authentication using OIDC
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v5
       - uses: dart-lang/setup-dart@v1
+
+      - name: Check if version is already published
+        id: check
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          NAME=$(grep -m1 '^name:' pubspec.yaml | awk '{print $2}')
+          STATUS=$(curl -s -o /dev/null -w '%{http_code}' \
+            "https://pub.dev/api/packages/$NAME/versions/$VERSION")
+          echo "$NAME $VERSION -> HTTP $STATUS"
+          if [ "$STATUS" = "200" ]; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          elif [ "$STATUS" = "404" ]; then
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Unexpected response from pub.dev"; exit 1
+          fi
+
       - name: Install dependencies
+        if: steps.check.outputs.published == 'false'
         run: dart pub get
+
       - name: Publish - dry run
+        if: steps.check.outputs.published == 'false'
         run: dart pub publish --dry-run
+
       - name: Publish to pub.dev
+        if: steps.check.outputs.published == 'false'
         run: dart pub publish -f
