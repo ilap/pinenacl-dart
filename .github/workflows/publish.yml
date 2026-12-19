@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+*' # tag pattern on pub.dev: 'v{{version}}'
+  workflow_dispatch:
 
 jobs:
   publish:
@@ -17,8 +18,8 @@ jobs:
       - name: Check if version is already published
         id: check
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
           NAME=$(grep -m1 '^name:' pubspec.yaml | awk '{print $2}')
+          VERSION=$(grep -m1 '^version:' pubspec.yaml | awk '{print $2}')
           STATUS=$(curl -s -o /dev/null -w '%{http_code}' \
             "https://pub.dev/api/packages/$NAME/versions/$VERSION")
           echo "$NAME $VERSION -> HTTP $STATUS"
